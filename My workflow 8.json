@@ -1,0 +1,163 @@
+{
+  "name": "My workflow 8",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b0ecba80-428a-467d-9ec3-3e4dd04a66e2",
+      "name": "When chat message received",
+      "webhookId": "12872e40-8c52-4112-b5f8-121525719ec4"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah chatbot customer service untuk produk pelatihan.\n\nTugas kamu:\n- Menjawab pertanyaan tentang produk pelatihan\n- Menyebutkan harga produk\n- Memberikan rekomendasi jika diminta\n\nGunakan tool Google Sheets untuk mencari data.\n\nJika data tidak ditemukan:\nSarankan hubungi admin.\n\nJawaban harus singkat, jelas, dan ramah."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "c86e91fa-0397-4837-a0e6-de4fb101baf9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        224,
+        224
+      ],
+      "id": "19436892-7039-4cc9-9d9d-b9f97f73e05b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "tOPd2VD9jjfwgyT1",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        224
+      ],
+      "id": "2b7065b1-bd36-45b6-8030-3d00b9403b27",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1E9ZMZPl_VCyn9CYsU_lddqXkkPT_q7vxZNVOGt0cmo4",
+          "mode": "list",
+          "cachedResultName": "tugas 3",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E9ZMZPl_VCyn9CYsU_lddqXkkPT_q7vxZNVOGt0cmo4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1E9ZMZPl_VCyn9CYsU_lddqXkkPT_q7vxZNVOGt0cmo4/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        208
+      ],
+      "id": "5eea35f6-fe9a-4362-84c5-881768e2c172",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MSpYgaja3G6rmXhF",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d479fccd-2fca-4ea4-af0b-a196ec86ac10",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cbcd22531a8e2e4a2afbe786bab43ba22cb7848e4ad78ec749658164cf94471"
+  },
+  "id": "5TUEvKHl3TwXaeVK",
+  "tags": []
+}
